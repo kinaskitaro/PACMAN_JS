@@ -118,6 +118,7 @@ let drawWalls = () => {
           oneBlockSize,
           wallColor
         );
+        
         if (j > 0 && map[i][j - 1] == 1) {
           createRect(
             j * oneBlockSize,
@@ -154,6 +155,15 @@ let drawWalls = () => {
             wallInnerColor
           );
         }
+        
+        canvasContext.strokeStyle = "#5555FF";
+        canvasContext.lineWidth = 1;
+        canvasContext.strokeRect(
+          j * oneBlockSize,
+          i * oneBlockSize,
+          oneBlockSize,
+          oneBlockSize
+        );
       }
     }
   }
