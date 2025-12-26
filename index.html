@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacman Game</title>
+    <style>
+        body {
+            margin: 0px;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        canvas {
+            border: 3px solid #342DCA;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(52, 45, 202, 0.5);
+        }
+        h1 {
+            color: #FFD700;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            font-size: 36px;
+        }
+        .controls {
+            color: #fff;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>PACMAN</h1>
+        <canvas id="canvas" width="500" height="500"></canvas>
+        <div class="controls">Arrow Keys or WASD to move | SPACE to start/restart</div>
+    </div>
+    <div style="display: none">
+        <img id="animations" src="assets/animations.gif" alt="">
+        <img id="ghosts" src="assets/ghost.png" alt="">
+    </div>
+    <script src="ghost.js"></script>
+    <script src="pacman.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
