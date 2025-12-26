@@ -30,11 +30,18 @@ class Pacman {
     
     if (map[i][j] == 2) {
       map[i][j] = 0;
-      score += 10;
-      
-      if (checkWin()) {
-        gameState = "win";
-      }
+      score += 10 * level;
+      createParticles(this.x + oneBlockSize / 2, this.y + oneBlockSize / 2, "#FFB8AE");
+      playSound("eat");
+    } else if (map[i][j] == 3) {
+      map[i][j] = 0;
+      score += 50 * level;
+      createParticles(this.x + oneBlockSize / 2, this.y + oneBlockSize / 2, "#FFD700");
+      powerMode = true;
+      powerModeTimer = Math.max(300, 600 - level * 30);
+      ghostsEaten = 0;
+      ghosts.forEach(ghost => ghost.setFrightened(true));
+      playSound("power");
     }
   }
 
@@ -55,24 +62,46 @@ class Pacman {
     }
   }
   moveForwards() {
+    let borderWidth = oneBlockSize / 2;
+    let mazeWidth = map[0].length * oneBlockSize;
+    let mazeHeight = map.length * oneBlockSize;
+    
     switch (this.direction) {
       case DIRECTION_RIGHT:
-        this.x += this.speed;
+        if (this.x + this.speed < mazeWidth + borderWidth - this.width) {
+          this.x += this.speed;
+        }
         break;
       case DIRECTION_UP:
-        this.y -= this.speed;
+        if (this.y - this.speed > -borderWidth) {
+          this.y -= this.speed;
+        }
         break;
       case DIRECTION_LEFT:
-        this.x -= this.speed;
+        if (this.x - this.speed > -borderWidth) {
+          this.x -= this.speed;
+        }
         break;
       case DIRECTION_BOTTOM:
-        this.y += this.speed;
+        if (this.y + this.speed < mazeHeight + borderWidth - this.height) {
+          this.y += this.speed;
+        }
         break;
     }
   }
 
   checkCollision() {
     let isCollided = false;
+    let borderWidth = oneBlockSize / 2;
+    let mazeWidth = map[0].length * oneBlockSize;
+    let mazeHeight = map.length * oneBlockSize;
+    
+    if (this.x < -borderWidth || this.y < -borderWidth || 
+        this.x + this.width > mazeWidth + borderWidth || 
+        this.y + this.height > mazeHeight + borderWidth) {
+      return true;
+    }
+    
     let left = parseInt(this.x / oneBlockSize);
     let right = parseInt((this.x + this.width - 0.1) / oneBlockSize);
     let top = parseInt(this.y / oneBlockSize);
